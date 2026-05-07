@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Income Tax Return Filing — Training & SOP Manual | Maars & Associates</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --forest: #1a3d2b;
+  --forest-mid: #245c3e;
+  --gold: #b8860b;
+  --gold-light: #d4a017;
+  --gold-pale: #f5f0e0;
+  --cream: #fdfbf7;
+  --cream-dark: #f0ebe0;
+  --text: #1a1a1a;
+  --text-mid: #3a3a3a;
+  --text-light: #666;
+  --border: #d4cfc4;
+  --green: #1a5c30;
+  --green-light: #e8f5ee;
+  --red: #7a1a1a;
+  --red-light: #fdf0f0;
+  --amber: #7a4a00;
+  --amber-light: #fff8e6;
+  --blue: #1a3070;
+  --blue-light: #e8f0fc;
+  --sidebar-w: 285px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'IBM Plex Sans',sans-serif; background:var(--cream); color:var(--text); display:flex; min-height:100vh; }
+
+/* SIDEBAR */
+#sidebar {
+  width:var(--sidebar-w); min-height:100vh; background:var(--forest);
+  position:fixed; top:0; left:0; display:flex; flex-direction:column;
+  z-index:100; overflow-y:auto;
+}
+.sidebar-header {
+  padding:22px 18px 18px;
+  border-bottom:1px solid rgba(180,134,11,0.3);
+  background:linear-gradient(160deg,#0f2218 0%,#1a3d2b 100%);
+}
+.firm-logo { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+.logo-mark {
+  width:36px; height:36px; background:var(--gold); border-radius:6px;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Cormorant Garamond',serif; font-weight:700; color:var(--forest); font-size:16px; flex-shrink:0;
+}
+.firm-name { font-family:'Cormorant Garamond',serif; color:#fff; font-size:13px; font-weight:600; line-height:1.3; }
+.firm-name span { display:block; color:var(--gold-light); font-family:'IBM Plex Sans',sans-serif; font-size:10px; font-weight:400; letter-spacing:0.5px; }
+.doc-badge { background:rgba(180,134,11,0.2); border:1px solid rgba(180,134,11,0.4); border-radius:4px; padding:6px 10px; color:var(--gold-light); font-size:10px; font-weight:500; letter-spacing:0.3px; line-height:1.5; }
+.nav-section { padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.05); }
+.nav-section-title { padding:10px 18px 4px; font-size:9px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; color:rgba(180,134,11,0.6); }
+.nav-item {
+  display:flex; align-items:center; gap:10px; padding:9px 18px; cursor:pointer;
+  color:rgba(255,255,255,0.72); font-size:12.5px; font-weight:400;
+  transition:all 0.18s; border-left:3px solid transparent; line-height:1.3;
+}
+.nav-item:hover { background:rgba(255,255,255,0.06); color:#fff; }
+.nav-item.active { background:rgba(180,134,11,0.12); color:var(--gold-light); border-left-color:var(--gold); font-weight:500; }
+.nav-item .nav-num { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--gold); opacity:0.8; min-width:20px; }
+.sidebar-footer { margin-top:auto; padding:14px 18px; border-top:1px solid rgba(180,134,11,0.2); font-size:10px; color:rgba(255,255,255,0.35); line-height:1.6; }
+
+/* MAIN */
+#main { margin-left:var(--sidebar-w); flex:1; min-height:100vh; }
+.topbar {
+  background:#fff; border-bottom:1px solid var(--border); padding:13px 40px;
+  display:flex; align-items:center; justify-content:space-between;
+  position:sticky; top:0; z-index:50; box-shadow:0 1px 4px rgba(0,0,0,0.06);
+}
+.topbar-title { font-family:'Cormorant Garamond',serif; font-size:17px; color:var(--forest); font-weight:700; }
+.topbar-meta { display:flex; gap:12px; align-items:center; }
+.badge { padding:4px 10px; border-radius:20px; font-size:10.5px; font-weight:600; letter-spacing:0.3px; }
+.badge-fy { background:var(--forest); color:#fff; }
+.badge-dept { background:var(--gold); color:#fff; }
+.badge-level { background:var(--green-light); color:var(--green); border:1px solid #a8d5bc; }
+.content-area { padding:38px 48px 80px; max-width:960px; }
+
+/* SECTIONS */
+.section { display:none; }
+.section.active { display:block; }
+
+/* HERO */
+.hero {
+  background:linear-gradient(135deg,var(--forest) 0%,#2d6b45 60%,#1a3d2b 100%);
+  border-radius:12px; padding:38px 44px; margin-bottom:32px;
+  position:relative; overflow:hidden; color:#fff;
+}
+.hero::before { content:''; position:absolute; top:-40px; right:-40px; width:220px; height:220px; border-radius:50%; border:40px solid rgba(180,134,11,0.12); }
+.hero::after { content:''; position:absolute; bottom:-20px; right:120px; width:120px; height:120px; border-radius:50%; border:24px solid rgba(255,255,255,0.05); }
+.hero-tag { display:inline-block; background:rgba(180,134,11,0.25); border:1px solid rgba(180,134,11,0.5); color:var(--gold-light); font-size:11px; font-weight:600; letter-spacing:1px; text-transform:uppercase; padding:4px 12px; border-radius:20px; margin-bottom:14px; }
+.hero h1 { font-family:'Cormorant Garamond',serif; font-size:30px; font-weight:700; line-height:1.2; margin-bottom:12px; max-width:560px; }
+.hero p { font-size:13.5px; color:rgba(255,255,255,0.75); line-height:1.7; max-width:540px; margin-bottom:20px; }
+.hero-stats { display:flex; gap:28px; }
+.hero-stat-num { font-family:'Cormorant Garamond',serif; font-size:24px; font-weight:700; color:var(--gold-light); }
+.hero-stat-label { font-size:10px; color:rgba(255,255,255,0.5); letter-spacing:0.3px; margin-top:2px; }
+
+/* CARDS */
+.card { background:#fff; border:1px solid var(--border); border-radius:10px; padding:24px 28px; margin-bottom:20px; }
+.card-title { font-family:'Cormorant Garamond',serif; font-size:18px; font-weight:700; color:var(--forest); margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+.card-title::before { content:''; width:3px; height:18px; background:var(--gold); border-radius:2px; flex-shrink:0; }
+
+/* TABLES */
+table { width:100%; border-collapse:collapse; font-size:12.5px; margin:12px 0; }
+thead th { background:var(--forest); color:#fff; padding:10px 14px; text-align:left; font-weight:600; font-size:11px; letter-spacing:0.3px; }
+tbody tr:nth-child(even) { background:#fafaf8; }
+tbody tr:hover { background:#f5f2ea; }
+tbody td { padding:9px 14px; border-bottom:1px solid var(--border); vertical-align:top; line-height:1.5; }
+
+/* ALERTS */
+.alert { border-radius:8px; padding:13px 18px; margin:12px 0; font-size:13px; line-height:1.6; display:flex; gap:12px; align-items:flex-start; }
+.alert-icon { font-size:15px; flex-shrink:0; margin-top:1px; }
+.alert-green { background:var(--green-light); border-left:4px solid var(--green); color:#1a4a2e; }
+.alert-red { background:var(--red-light); border-left:4px solid var(--red); color:#5a1010; }
+.alert-amber { background:var(--amber-light); border-left:4px solid var(--gold); color:var(--amber); }
+.alert-blue { background:var(--blue-light); border-left:4px solid var(--blue); color:#1a3070; }
+
+/* STEPS */
+.steps { counter-reset:step; margin:14px 0; }
+.step { display:flex; gap:16px; margin-bottom:15px; align-items:flex-start; }
+.step::before { counter-increment:step; content:counter(step); width:28px; height:28px; background:var(--forest); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:500; flex-shrink:0; margin-top:2px; }
+.step-content h4 { font-size:14px; font-weight:600; color:var(--forest); margin-bottom:4px; }
+.step-content p, .step-content ul { font-size:13px; color:var(--text-mid); line-height:1.65; }
+.step-content ul { padding-left:16px; }
+.step-content ul li { margin-bottom:3px; }
+
+/* CHECKLIST */
+.checklist { list-style:none; margin:10px 0; }
+.checklist li { padding:7px 0 7px 28px; border-bottom:1px solid var(--cream-dark); font-size:13px; position:relative; color:var(--text-mid); line-height:1.5; }
+.checklist li::before { content:'☐'; position:absolute; left:0; color:var(--gold); font-size:14px; }
+
+/* PROVISION */
+.provision { background:linear-gradient(135deg,#f5f2e8 0%,#fff 100%); border:1px solid #ddd3bc; border-radius:8px; padding:15px 20px; margin:10px 0; }
+.provision-ref { font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--gold); font-weight:500; margin-bottom:4px; letter-spacing:0.5px; }
+.provision-text { font-size:13px; color:var(--text-mid); line-height:1.65; }
+
+/* CASE STUDY */
+.case-study { border:1px solid var(--border); border-radius:10px; overflow:hidden; margin-bottom:24px; }
+.case-study-header { background:var(--forest); color:#fff; padding:14px 20px; display:flex; align-items:center; gap:12px; }
+.case-num { background:var(--gold); color:var(--forest); width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:12px; flex-shrink:0; }
+.case-study-body { padding:20px 24px; background:#fff; }
+.case-section { margin-bottom:14px; }
+.case-section-label { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px; }
+.case-section-label.problem { color:var(--red); }
+.case-section-label.approach { color:var(--blue); }
+.case-section-label.solution { color:var(--green); }
+.case-section-label.takeaway { color:var(--gold); }
+.case-section p { font-size:13px; line-height:1.65; color:var(--text-mid); }
+
+/* QUICK REF */
+.qr-formula { background:var(--forest); color:var(--gold-light); font-family:'IBM Plex Mono',monospace; font-size:11.5px; padding:14px 18px; border-radius:6px; margin:8px 0; line-height:1.7; white-space:pre-wrap; }
+
+/* TWO COL */
+.two-col { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:12px 0; }
+
+/* HIGHLIGHT BOX */
+.highlight-box { background:linear-gradient(135deg,#f8f5e0,#fffdf5); border:1px solid #e0c96a; border-radius:8px; padding:15px 20px; margin:12px 0; font-size:13px; line-height:1.65; color:var(--text-mid); }
+.highlight-box strong { color:var(--forest); }
+
+ul.std { padding-left:20px; margin:8px 0; }
+ul.std li { font-size:13px; line-height:1.65; color:var(--text-mid); margin-bottom:4px; }
+.mono { font-family:'IBM Plex Mono',monospace; font-size:11.5px; }
+hr { border:none; border-top:1px solid var(--border); margin:18px 0; }
+
+/* ITR FORM GRID */
+.itr-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:14px 0; }
+.itr-card { background:#fff; border:1px solid var(--border); border-radius:8px; padding:14px 16px; }
+.itr-card-form { font-family:'IBM Plex Mono',monospace; font-size:13px; font-weight:500; color:var(--forest); margin-bottom:6px; }
+.itr-card-who { font-size:11.5px; color:var(--text-mid); line-height:1.5; }
+.itr-card-note { font-size:10.5px; color:var(--gold); margin-top:6px; font-weight:500; }
+</style>
+</head>
+<body>
+
+<nav id="sidebar">
+  <div class="sidebar-header">
+    <div class="firm-logo">
+      <div class="logo-mark">M</div>
+      <div class="firm-name">CA Akash Agarwal<span>Maars & Associates, Chartered Accountants</span></div>
+    </div>
+    <div class="doc-badge">Income Tax Return Filing<br>Training & SOP Manual — FY 2025-26 / 26-27</div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Overview</div>
+    <div class="nav-item active" onclick="showSection('s0',this)"><span class="nav-num">00</span> Introduction & Cover</div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Foundation Modules</div>
+    <div class="nav-item" onclick="showSection('s1',this)"><span class="nav-num">01</span> Department Overview</div>
+    <div class="nav-item" onclick="showSection('s2',this)"><span class="nav-num">02</span> Conceptual Foundation</div>
+    <div class="nav-item" onclick="showSection('s3',this)"><span class="nav-num">03</span> Client Data Understanding</div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Execution Modules</div>
+    <div class="nav-item" onclick="showSection('s4',this)"><span class="nav-num">04</span> Step-by-Step Workflow</div>
+    <div class="nav-item" onclick="showSection('s5',this)"><span class="nav-num">05</span> Compliance & Legal</div>
+    <div class="nav-item" onclick="showSection('s6',this)"><span class="nav-num">06</span> Working Formats & MIS</div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Quality & Risk</div>
+    <div class="nav-item" onclick="showSection('s7',this)"><span class="nav-num">07</span> Error Handling & Risk Areas</div>
+    <div class="nav-item" onclick="showSection('s8',this)"><span class="nav-num">08</span> Review & Quality Control</div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Advanced & Practice</div>
+    <div class="nav-item" onclick="showSection('s9',this)"><span class="nav-num">09</span> Advanced Level Knowledge</div>
+    <div class="nav-item" onclick="showSection('s10',this)"><span class="nav-num">10</span> Office SOP & Conduct</div>
+    <div class="nav-item" onclick="showSection('s11',this)"><span class="nav-num">11</span> Tools & Software</div>
+    <div class="nav-item" onclick="showSection('s12',this)"><span class="nav-num">12</span> Case Studies</div>
+    <div class="nav-item" onclick="showSection('s13',this)"><span class="nav-num">13</span> Quick Reference</div>
+  </div>
+  <div class="sidebar-footer">📞 8799999935 &nbsp;|&nbsp; Maars & Associates<br>Chartered Accountants, Surat<br><strong style="color:rgba(180,134,11,0.6);">Confidential — Internal Training Use Only</strong></div>
+</nav>
+
+<div id="main">
+  <div class="topbar">
+    <div class="topbar-title">Income Tax Return Filing — Training & SOP</div>
+    <div class="topbar-meta">
+      <span class="badge badge-fy">FY 2025-26 / 26-27</span>
+      <span class="badge badge-dept">Income Tax</span>
+      <span class="badge badge-level">All Levels</span>
+    </div>
+  </div>
+
+  <div class="content-area">
+
+    <!-- S0: COVER -->
+    <div class="section active" id="s0">
+      <div class="hero">
+        <div class="hero-tag">Internal Training Document — Department 02</div>
+        <h1>Income Tax Return Filing & Compliance</h1>
+        <p>A Basic-to-Master SOP and training manual for ITR filing across all taxpayer categories — individuals, HUFs, firms, companies, and trusts. Aligned with Finance Act 2025, AY 2026-27 ITR forms, and Income Tax Rules as amended.</p>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="hero-stat-num">13</div><div class="hero-stat-label">Modules</div></div>
+          <div class="hero-stat"><div class="hero-stat-num">7</div><div class="hero-stat-label">ITR Forms</div></div>
+          <div class="hero-stat"><div class="hero-stat-num">3</div><div class="hero-stat-label">Case Studies</div></div>
+          <div class="hero-stat"><div class="hero-stat-num">AY27</div><div class="hero-stat-label">Updated To</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Assessment Year Context</div>
+        <table>
+          <thead><tr><th>Parameter</th><th>Detail</th></tr></thead>
+          <tbody>
+            <tr><td>Previous Year (Income Earned)</td><td>FY 2025-26 (April 2025 – March 2026)</td></tr>
+            <tr><td>Assessment Year (Tax Filed)</td><td>AY 2026-27</td></tr>
+            <tr><td>Primary Legislation</td><td>Income Tax Act, 1961 — as amended by Finance Act 2025</td></tr>
+            <tr><td>New Tax Regime</td><td>Default from AY 2024-25 onwards (Sec. 115BAC) — taxpayers must opt out for old regime</td></tr>
+            <tr><td>ITR Filing Portal</td><td>incometax.gov.in (e-filing 2.0)</td></tr>
+            <tr><td>Key New for AY 2026-27</td><td>Revised slab rates under new regime (Finance Act 2025); enhanced rebate u/s 87A; revised Form 16 format</td></tr>
+            <tr><td>Author</td><td>CA Akash Agarwal, Partner, Maars & Associates</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="alert alert-amber"><div class="alert-icon">⚠️</div><div><strong>Critical AY 2026-27 Change:</strong> Finance Act 2025 has revised income tax slabs under the new regime significantly — nil tax up to ₹12 lakh for resident individuals (after rebate u/s 87A ₹60,000). Ensure all individual clients are evaluated for regime optimisation before filing.</div></div>
+    </div>
+
+    <!-- S1: DEPT OVERVIEW -->
+    <div class="section" id="s1">
+      <div class="section-header" style="display:flex;align-items:flex-start;gap:16px;margin-bottom:28px;padding-bottom:18px;border-bottom:2px solid var(--cream-dark);">
+        <div style="width:48px;height:48px;background:var(--forest);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">📘</div>
+        <div><h2 style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--forest);font-weight:700;margin-bottom:4px;">Department Overview</h2><p style="font-size:13px;color:var(--text-light);">Scope, ITR form applicability, key deliverables, and regulatory framework</p></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">ITR Form Applicability Matrix — AY 2026-27</div>
+        <div class="itr-grid">
+          <div class="itr-card"><div class="itr-card-form">ITR-1 (Sahaj)</div><div class="itr-card-who">Resident individual; total income ≤ ₹50L; salary/pension + one house property + other sources (excl. lottery/horse racing)</div><div class="itr-card-note">⚠ Not if director / unlisted shares / foreign asset / TDS u/s 194N</div></div>
+          <div class="itr-card"><div class="itr-card-form">ITR-2</div><div class="itr-card-who">Individual/HUF with capital gains, foreign income/assets, more than one house property, income > ₹50L, NRI/RNOR</div><div class="itr-card-note">No business income</div></div>
+          <div class="itr-card"><div class="itr-card-form">ITR-3</div><div class="itr-card-who">Individual/HUF with business/profession income (other than presumptive); partner in a firm</div><div class="itr-card-note">Full P&L and Balance Sheet required</div></div>
+          <div class="itr-card"><div class="itr-card-form">ITR-4 (Sugam)</div><div class="itr-card-who">Resident individual/HUF/Firm (non-LLP) with presumptive income u/s 44AD/44ADA/44AE; total income ≤ ₹50L</div><div class="itr-card-note">No capital gains, foreign asset, director</div></div>
+          <div class="itr-card"><div class="itr-card-form">ITR-5</div><div class="itr-card-who">Firms, LLPs, AOP, BOI, AJP — not individual/HUF/company</div><div class="itr-card-note">Full financials required</div></div>
+          <div class="itr-card"><div class="itr-card-form">ITR-6</div><div class="itr-card-who">Companies other than those claiming exemption u/s 11</div><div class="itr-card-note">Mandatory e-filing; DSC required</div></div>
+          <div class="itr-card"><div class="itr-card-form">ITR-7</div><div class="itr-card-who">Trusts, political parties, scientific research institutions u/s 139(4A)/(4B)/(4C)/(4D)</div><div class="itr-card-note">12A/80G audit report required</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Scope of Work — ITR Department</div>
+        <table>
+          <thead><tr><th>Activity</th><th>Who Handles</th><th>Peak Period</th></tr></thead>
+          <tbody>
+            <tr><td>Individual / Salaried ITR (ITR-1/2)</td><td>Article / Executive</td><td>June – July 31</td></tr>
+            <tr><td>Presumptive Business ITR (ITR-4)</td><td>Executive</td><td>July – July 31</td></tr>
+            <tr><td>Business / Professional ITR (ITR-3/5)</td><td>Senior / Semi-qualified</td><td>Oct – Oct 31 (non-audit) / Nov 30 (audit)</td></tr>
+            <tr><td>Company ITR (ITR-6)</td><td>Senior + Partner</td><td>Oct – Oct 31 (non-audit) / Nov 30 (audit)</td></tr>
+            <tr><td>Trust ITR (ITR-7)</td><td>Senior + Partner</td><td>Nov 30</td></tr>
+            <tr><td>Tax regime optimisation advisory</td><td>Executive + Senior</td><td>April – June (planning season)</td></tr>
+            <tr><td>Advance Tax computation & challan</td><td>Executive</td><td>June 15 / Sept 15 / Dec 15 / Mar 15</td></tr>
+            <tr><td>Form 26AS / AIS reconciliation</td><td>Executive</td><td>Before every ITR filing</td></tr>
+            <tr><td>Notice replies (143(1)/143(3)/148)</td><td>Senior + Partner</td><td>Year-round</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Regulatory Framework</div>
+        <table>
+          <thead><tr><th>Legislation / Rule</th><th>Relevance</th></tr></thead>
+          <tbody>
+            <tr><td>Income Tax Act, 1961</td><td>Primary law — all provisions of income, deductions, TDS, assessment, penalties</td></tr>
+            <tr><td>Finance Act, 2025</td><td>Revised new regime slabs; enhanced 87A rebate; changes to TDS rates; capital gains amendments</td></tr>
+            <tr><td>Income Tax Rules, 1962</td><td>Forms, procedures, return formats, depreciation rates</td></tr>
+            <tr><td>CBDT Circulars / Notifications</td><td>Operational guidance — e.g., due date extensions, Form 16 format, AIS instructions</td></tr>
+            <tr><td>Black Money Act, 2015</td><td>Foreign asset disclosure in Schedule FA of ITR — critical for NRIs and HNIs</td></tr>
+            <tr><td>Benami Transactions Act</td><td>Relevant for property income / HUF transactions</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- S2: CONCEPTUAL FOUNDATION -->
+    <div class="section" id="s2">
+      <div class="section-header" style="display:flex;align-items:flex-start;gap:16px;margin-bottom:28px;padding-bottom:18px;border-bottom:2px solid var(--cream-dark);">
+        <div style="width:48px;height:48px;background:var(--forest);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">🧠</div>
+        <div><h2 style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--forest);font-weight:700;margin-bottom:4px;">Conceptual Foundation</h2><p style="font-size:13px;color:var(--text-light);">Five heads of income, tax regimes, key deductions, and AY 2026-27 slab rates</p></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Five Heads of Income — At a Glance</div>
+        <table>
+          <thead><tr><th>Head</th><th>Sections</th><th>What It Covers</th><th>Key Point</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Salaries</strong></td><td>Sec. 15–17</td><td>Wages, bonus, allowances, perquisites, retirement benefits</td><td>Standard deduction ₹75,000 (AY 26-27, new regime); Form 16 is primary document</td></tr>
+            <tr><td><strong>House Property</strong></td><td>Sec. 22–27</td><td>Rental income from owned property; deemed rent; municipal taxes</td><td>Self-occupied: Nil annual value; Let-out: actual rent − 30% − interest on loan</td></tr>
+            <tr><td><strong>Business/Profession</strong></td><td>Sec. 28–44D</td><td>Income from trade, commerce, manufacturing, professional services</td><td>Presumptive: 44AD (8%/6% of turnover), 44ADA (50% of gross receipts for professionals)</td></tr>
+            <tr><td><strong>Capital Gains</strong></td><td>Sec. 45–55A</td><td>Gains on transfer of capital assets — property, shares, MF, bonds</td><td>STCG (listed equity) 20% w.e.f. July 23, 2024; LTCG 12.5% (listed equity, > ₹1.25L exempt)</td></tr>
+            <tr><td><strong>Other Sources</strong></td><td>Sec. 56–59</td><td>Interest, dividends, FD income, gifts, family pension, winnings</td><td>Gifts > ₹50,000 from non-relatives = taxable; 115BBE for unexplained credits</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Tax Regime Comparison — AY 2026-27 (New vs Old)</div>
+        <div class="two-col">
+          <div>
+            <strong style="font-size:13px;color:var(--forest);">New Regime — Sec. 115BAC (DEFAULT)</strong>
+            <table style="margin-top:8px;">
+              <thead><tr><th>Income Slab</th><th>Rate</th></tr></thead>
+              <tbody>
+                <tr><td>Up to ₹4,00,000</td><td>Nil</td></tr>
+                <tr><td>₹4,00,001 – ₹8,00,000</td><td>5%</td></tr>
+                <tr><td>₹8,00,001 – ₹12,00,000</td><td>10%</td></tr>
+                <tr><td>₹12,00,001 – ₹16,00,000</td><td>15%</td></tr>
+                <tr><td>₹16,00,001 – ₹20,00,000</td><td>20%</td></tr>
+                <tr><td>₹20,00,001 – ₹24,00,000</td><td>25%</td></tr>
+                <tr><td>Above ₹24,00,000</td><td>30%</td></tr>
+              </tbody>
+            </table>
+            <div class="alert alert-green" style="margin-top:8px;"><div class="alert-icon">✅</div><div><strong>Rebate u/s 87A:</strong> ₹60,000 for income up to ₹12L → Effective nil tax up to ₹12L for residents</div></div>
+          </div>
+          <div>
+            <strong style="font-size:13px;color:var(--forest);">Old Regime (Must Opt-in Explicitly)</strong>
+            <table style="margin-top:8px;">
+              <thead><tr><th>Income Slab</th><th>Rate</th></tr></thead>
+              <tbody>
+                <tr><td>Up to ₹2,50,000</td><td>Nil</td></tr>
+                <tr><td>₹2,50,001 – ₹5,00,000</td><td>5%</td></tr>
+                <tr><td>₹5,00,001 – ₹10,00,000</td><td>20%</td></tr>
+                <tr><td>Above ₹10,00,000</td><td>30%</td></tr>
+              </tbody>
+            </table>
+            <div class="alert alert-amber" style="margin-top:8px;"><div class="alert-icon">⚠️</div><div>All deductions (80C, 80D, HRA, LTA) available only in old regime. Beneficial if deductions > ₹3.75L approx.</div></div>
+          </div>
+        </div>
+        <div class="alert alert-blue" style="margin-top:8px;"><div class="alert-icon">ℹ️</div><div><strong>Surcharge:</strong> 10% (₹50L–₹1Cr), 15% (₹1Cr–₹2Cr), 25% (₹2Cr–₹5Cr), 37% (>₹5Cr) — old regime. New regime: surcharge capped at 25% for all. <strong>Health & Education Cess:</strong> 4% on (tax + surcharge) — both regimes.</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Capital Gains — Critical Changes (Finance Act 2024 — Effective AY 2025-26 / 26-27)</div>
+        <div class="alert alert-red"><div class="alert-icon">🔴</div><div><strong>Major Change w.e.f. 23 July 2024:</strong> Capital gains taxation restructured completely. Know these rates before filing any return with capital gains.</div></div>
+        <table>
+          <thead><tr><th>Asset Type</th><th>Holding Period (STCG)</th><th>STCG Rate</th><th>Holding Period (LTCG)</th><th>LTCG Rate</th></tr></thead>
+          <tbody>
+            <tr><td>Listed equity shares / equity MF</td><td>≤ 12 months</td><td>20% (Sec.111A) — was 15%</td><td>> 12 months</td><td>12.5% > ₹1.25L (Sec.112A) — was 10% > ₹1L</td></tr>
+            <tr><td>Debt MF / Bonds (listed)</td><td>≤ 24 months</td><td>Slab rates</td><td>> 24 months</td><td>12.5% (no indexation)</td></tr>
+            <tr><td>Immovable property</td><td>≤ 24 months</td><td>Slab rates</td><td>> 24 months</td><td>12.5% without indexation OR 20% with indexation (option retained for pre-23 July 2024 purchases)</td></tr>
+            <tr><td>Unlisted shares</td><td>≤ 24 months</td><td>Slab rates</td><td>> 24 months</td><td>12.5% (no indexation)</td></tr>
+            <tr><td>Gold / Jewellery</td><td>≤ 24 months</td><td>Slab rates</td><td>> 24 months</td><td>12.5% (no indexation) — indexation removed</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Key Deductions Under Old Regime — Quick Reference</div>
+        <table>
+          <thead><tr><th>Section</th><th>Deduction</th><th>Limit</th><th>Common Mistake</th></tr></thead>
+          <tbody>
+            <tr><td>80C</td><td>LIC, PPF, ELSS, EPF, housing loan principal, tuition fees, NSC, SSY</td><td>₹1,50,000</td><td>Claiming on spouse's insurance without proof; PPF includes all family members</td></tr>
+            <tr><td>80D</td><td>Health insurance premium (self, family, parents)</td><td>₹25K (self/family) + ₹50K (senior citizen parents)</td><td>Cash payment not allowed — must be non-cash mode</td></tr>
+            <tr><td>80G</td><td>Donations to approved institutions</td><td>100% or 50% with/without limit</td><td>Verify donee's 80G approval; mandatory to report PAN of donee now</td></tr>
+            <tr><td>80TTA</td><td>Interest on savings bank account (individual/HUF not senior citizen)</td><td>₹10,000</td><td>Applicable only on savings bank — not FD</td></tr>
+            <tr><td>80TTB</td><td>Interest on deposits for senior citizens (≥ 60 years)</td><td>₹50,000</td><td>Replaces 80TTA for seniors — cannot claim both</td></tr>
+            <tr><td>24(b)</td><td>Interest on housing loan (let-out property — unlimited; self-occupied — ₹2L)</td><td>₹2L (SOP)</td><td>Pre-construction interest: claimed in 5 equal instalments from year of possession</td></tr>
+            <tr><td>10(13A)</td><td>HRA exemption</td><td>Least of: actual HRA / 50%–40% of basic / actual rent − 10% of basic</td><td>Landlord PAN mandatory if annual rent > ₹1L; must not own property in same city</td></tr>
+            <tr><td>80EEA</td><td>Additional interest deduction on affordable housing loan</td><td>₹1,50,000 (subject to conditions — loan sanctioned by March 31, 2022)</td><td>Expired for new loans after March 2022 — only for continuing claims</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- S3: CLIENT DATA -->
+    <div class="section" id="s3">
+      <div class="section-header" style="display:flex;align-items:flex-start;gap:16px;margin-bottom:28px;padding-bottom:18px;border-bottom:2px solid var(--cream-dark);">
+        <div style="width:48px;height:48px;background:var(--forest);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">📂</div>
+        <div><h2 style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--forest);font-weight:700;margin-bottom:4px;">Client Data Understanding</h2><p style="font-size:13px;color:var(--text-light);">Documents required by taxpayer type, AIS/26AS validation, and red flags</p></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Documents Required — By Taxpayer Category</div>
+        <table>
+          <thead><tr><th>Document</th><th>Salaried (ITR-1/2)</th><th>Business (ITR-3/4)</th><th>Company/Firm (ITR-5/6)</th></tr></thead>
+          <tbody>
+            <tr><td>Form 16 / 16A</td><td>✅ Mandatory</td><td>16A (TDS on receipts)</td><td>16A only</td></tr>
+            <tr><td>Form 26AS</td><td>✅ Always download</td><td>✅ Always download</td><td>✅ Always download</td></tr>
+            <tr><td>AIS (Annual Information Statement)</td><td>✅ Cross-check all entries</td><td>✅ Cross-check</td><td>✅ Cross-check</td></tr>
+            <tr><td>Bank statements (all accounts)</td><td>✅ For interest, credits</td><td>✅ Business account</td><td>✅ All accounts</td></tr>
+            <tr><td>Investment proofs (80C/80D)</td><td>✅</td><td>✅ (old regime)</td><td>N/A</td></tr>
+            <tr><td>Housing loan statement</td><td>If applicable</td><td>If applicable</td><td>If applicable</td></tr>
+            <tr><td>Capital gains statement (broker)</td><td>If stocks/MF</td><td>If applicable</td><td>If applicable</td></tr>
+            <tr><td>P&L Account and Balance Sheet</td><td>Not required</td><td>✅ Mandatory (ITR-3)</td><td>✅ Mandatory</td></tr>
+            <tr><td>Previous year's ITR copy</td><td>✅ Reference</td><td>✅ Reference</td><td>✅ Reference</td></tr>
+            <tr><td>Rental income — agreement / receipts</td><td>If let-out property</td><td>If applicable</td><td>If applicable</td></tr>
+            <tr><td>Foreign asset details (Schedule FA)</td><td>If NRI / foreign a/c</td><td>If applicable</td><td>If applicable</td></tr>
+            <tr><td>Tax audit report (Form 3CA/3CB/3CD)</td><td>N/A</td><td>✅ If audit required</td><td>✅ Mandatory</td></tr>
+            <tr><td>Advance tax challans (all 4 quarters)</td><td>If advance tax paid</td><td>✅ Always</td><td>✅ Always</td></tr>
+            <tr><td>Aadhar-PAN link confirmation</td><td>✅ Verify before filing</td><td>✅ Verify</td><td>For all directors/partners</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">AIS & Form 26AS — How to Read and Reconcile</div>
+        <div class="alert alert-blue"><div class="alert-icon">ℹ️</div><div><strong>What is AIS?</strong> Annual Information Statement (AIS) is a comprehensive statement on the Income Tax portal showing all financial transactions reported by third parties — banks, registrars, brokers, mutual funds, GST data, and more. From AY 2023-24, AIS is the primary reconciliation tool — more comprehensive than Form 26AS.</div></div>
+        <div class="steps">
+          <div class="step"><div class="step-content"><h4>Download AIS and Form 26AS</h4><p>Portal → e-File → Income Tax Returns → View AIS / View Form 26AS. Download both as PDF and Excel.</p></div></div>
+          <div class="step"><div class="step-content"><h4>Key AIS Sections to Check</h4><ul><li>Part B — TDS/TCS information (match with Form 16 / 16A)</li><li>Salary as reported by employer</li><li>Interest received (banks report to AIS — check against passbook)</li><li>Dividend income (company/MF reported — cross-check with client statement)</li><li>Securities transactions (purchases / sales from broker 61A return)</li><li>Mutual Fund transactions (SIP, redemption)</li><li>Property purchase / sale (registered value from registrar)</li><li>GST turnover (from GSTN — must match ITR turnover)</li></ul></div></div>
+          <div class="step"><div class="step-content"><h4>Flag and Resolve Discrepancies</h4><p>If AIS shows income not in client's books — must be explained. Options: (a) Include in ITR if correct, (b) Provide feedback on AIS portal if incorrect, (c) Get clarification from client. Do NOT ignore AIS entries — department uses AIS for automated scrutiny selection.</p></div></div>
+          <div class="step"><div class="step-content"><h4>GST Turnover in AIS vs ITR Turnover</h4><p>AIS will show GSTN-reported turnover. This must match (or be reconcilable with) the turnover declared in ITR. Any mismatch > 5% will be flagged for scrutiny. Prepare a turnover reconciliation note as part of working papers.</p></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Red Flags — Stop and Escalate</div>
+        <div class="alert alert-red"><div class="alert-icon">🔴</div><div><strong>AIS shows large credit entries that client denies:</strong> Do not ignore. Could be third-party reporting error or undisclosed income. Verify independently. Escalate to senior before filing.</div></div>
+        <div class="alert alert-red"><div class="alert-icon">🔴</div><div><strong>Previous year's ITR has carry-forward losses but client doesn't mention it:</strong> Always check previous ITR for losses. Missing loss c/f in current year = permanent loss of set-off — client will blame the firm.</div></div>
+        <div class="alert alert-red"><div class="alert-icon">🔴</div><div><strong>PAN not linked to Aadhaar:</strong> ITR filing is restricted; TDS at higher rate applied; refunds blocked. Verify Aadhaar-PAN link before starting return preparation.</div></div>
+        <div class="alert alert-amber"><div class="alert-icon">🟡</div><div><strong>Client requests regime change late:</strong> For salaried individuals — regime choice can be changed at ITR filing. For business income — regime change is restricted (only once). Flag immediately and seek partner guidance.</div></div>
+        <div class="alert alert-amber"><div class="alert-icon">🟡</div><div><strong>Capital gains statement has wash sale or bonus stripping transactions:</strong> These require specific tax treatment. Do not compute gains independently — obtain broker's contract notes and escalate to senior.</div></div>
+      </div>
+    </div>
+
+    <!-- S4: WORKFLOW -->
+    <div class="section" id="s4">
+      <div class="section-header" style="display:flex;align-items:flex-start;gap:16px;margin-bottom:28px;padding-bottom:18px;border-bottom:2px solid var(--cream-dark);">
+        <div style="width:48px;height:48px;background:var(--forest);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">⚙️</div>
+        <div><h2 style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--forest);font-weight:700;margin-bottom:4px;">Step-by-Step Execution Workflow</h2><p style="font-size:13px;color:var(--text-light);">End-to-end process for each ITR category</p></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Salaried Individual — ITR-1 / ITR-2 Workflow</div>
+        <div class="steps">
+          <div class="step"><div class="step-content"><h4>Collect Form 16, 26AS, AIS and Investment Proofs</h4><p>Verify Form 16 Part A matches 26AS TDS entries. If employer has not issued Form 16, compute salary income from pay slips. Verify AIS entries for any additional income sources.</p></div></div>
+          <div class="step"><div class="step-content"><h4>Determine Correct ITR Form</h4><ul><li>Capital gains / foreign income / director → ITR-2</li><li>Income > ₹50L → ITR-2</li><li>Otherwise → ITR-1</li><li>Business income → ITR-3 or ITR-4</li></ul></div></div>
+          <div class="step"><div class="step-content"><h4>Tax Regime Selection</h4><p>Compute tax under both regimes. Prepare a regime comparison working (template in Module 06). Present to client with recommendation. Get written confirmation of regime choice.</p></div></div>
+          <div class="step"><div class="step-content"><h4>Prepare ITR Working in Excel</h4><ul><li>Salary income: Basic + HRA + Special Allowances − Exemptions (10(13A) HRA, etc.) − Standard Deduction ₹75,000</li><li>House property income: Gross rent − Municipal taxes − 30% std deduction − Interest</li><li>Other sources: Bank interest, dividends, FD interest</li><li>Deductions: 80C, 80D, etc. (only old regime)</li><li>Tax computation: Apply slab rates + surcharge + cess + rebate 87A</li></ul></div></div>
+          <div class="step"><div class="step-content"><h4>Reconcile Tax Payable with TDS and Advance Tax</h4><p>Net Tax Payable = Computed Tax − TDS (26AS) − Advance Tax Paid. If payable > 0: Create Self-Assessment Tax challan (Challan 280, Code 400). If refund: Verify bank account in ITR is pre-validated on portal.</p></div></div>
+          <div class="step"><div class="step-content"><h4>File on Income Tax Portal</h4><ul><li>Login → e-File → File Income Tax Return → Select AY → Mode: Online / Offline</li><li>Pre-fill available — verify every pre-filled entry; do not accept blindly</li><li>Fill all schedules; attach no documents (e-filing is attachment-free)</li><li>Pay self-assessment tax if applicable → enter BSR code and challan serial in ITR</li><li>Verify return: Aadhaar OTP / EVC (recommended) or Digital Signature</li></ul></div></div>
+          <div class="step"><div class="step-content"><h4>Post-Filing</h4><ul><li>Download ITR-V acknowledgement (if EVC, consider filed; if not, send ITR-V to CPC within 30 days)</li><li>Save all workings and ITR-V in client folder</li><li>Send confirmation with ITR summary to client</li><li>Update compliance tracker</li></ul></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Business / Presumptive Taxpayer — ITR-3 / ITR-4 Additional Steps</div>
+        <div class="steps">
+          <div class="step"><div class="step-content"><h4>Verify Turnover and Profit</h4><p>Obtain P&L and Balance Sheet. If 44AD (presumptive) — check turnover ≤ ₹3 Cr (₹3Cr limit if 95%+ receipts are digital). If opting for actual — full books and tax audit (if turnover > ₹1 Cr / ₹2 Cr with digital).</p></div></div>
+          <div class="step"><div class="step-content"><h4>Depreciation Computation</h4><p>Compute IT Act depreciation (Appendix I, Rule 5) separately from book depreciation. Reconcile book profit to IT profit using depreciation schedule.</p></div></div>
+          <div class="step"><div class="step-content"><h4>Disallowances</h4><ul><li>Sec. 40A(3): Cash payments > ₹10,000 (₹35,000 for transport) — disallowed</li><li>Sec. 43B: Statutory dues (PF, ESI, GST) paid only if actually paid before filing date</li><li>Sec. 40(a)(ia): TDS not deducted — 30% of expense disallowed</li></ul></div></div>
+          <div class="step"><div class="step-content"><h4>Partners' Share in Firm</h4><p>If client is partner — include partner's share of profit from firm (exempt u/s 10(2A)) and remuneration/interest from firm (taxable as business income). Attach Form 5 of partnership firm with ITR-3.</p></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Advance Tax — Computation and Challan Schedule</div>
+        <table>
+          <thead><tr><th>Instalment</th><th>Due Date</th><th>% of Advance Tax Payable</th><th>Consequence of Shortfall</th></tr></thead>
+          <tbody>
+            <tr><td>1st Instalment</td><td>15 June 2025</td><td>At least 15%</td><td>Interest u/s 234C: 1% per month on shortfall for 3 months</td></tr>
+            <tr><td>2nd Instalment</td><td>15 September 2025</td><td>At least 45% (cumulative)</td><td>Interest u/s 234C: 1% per month on shortfall for 3 months</td></tr>
+            <tr><td>3rd Instalment</td><td>15 December 2025</td><td>At least 75% (cumulative)</td><td>Interest u/s 234C: 1% per month on shortfall for 3 months</td></tr>
+            <tr><td>4th Instalment</td><td>15 March 2026</td><td>100% (cumulative)</td><td>Interest u/s 234B: 1% per month on balance from April to filing</td></tr>
+          </tbody>
+        </table>
+        <div class="alert alert-amber"><div class="alert-icon">⚠️</div><div><strong>Presumptive taxpayers (44AD/44ADA):</strong> Must pay 100% advance tax in one instalment by 15 March. No quarterly instalments required. Missing this date = 234B interest from April.</div></div>
+      </div>
+    </div>
+
+    <!-- S5: COMPLIANCE & LEGAL -->
+    <div class="section" id="s5">
+      <div class="section-header" style="display:flex;align-items:flex-start;gap:16px;margin-bottom:28px;padding-bottom:18px;border-bottom:2px solid var(--cream-dark);">
+        <div style="width:48px;height:48px;background:var(--forest);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">🧾</div>
+        <div><h2 style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--forest);font-weight:700;margin-bottom:4px;">Compliance & Legal Provisions</h2><p style="font-size:13px;color:var(--text-light);">Due dates, penalties, key sections, and Finance Act 2025 changes</p></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">ITR Filing Due Date Matrix — AY 2026-27</div>
+        <table>
+          <thead><tr><th>Taxpayer Category</th><th>Due Date</th><th>Condition</th></tr></thead>
+          <tbody>
+            <tr><td>Individuals / HUF / AOP — no audit</td><td>31 July 2026</td><td>No business requiring audit</td></tr>
+            <tr><td>Companies (all)</td><td>31 October 2026</td><td>Audit mandatory u/s 44AB</td></tr>
+            <tr><td>Firms / LLP / Co-op requiring audit</td><td>31 October 2026</td><td>Turnover > audit threshold</td></tr>
+            <tr><td>Assessee with TP Report (Form 3CEB)</td><td>30 November 2026</td><td>International / specified domestic transactions</td></tr>
+            <tr><td>Belated Return</td><td>31 December 2026</td><td>After original due date; late filing fee applies</td></tr>
+            <tr><td>Updated Return (ITR-U)</td><td>Up to 4 years from end of AY</td><td>Pay additional tax 25%/50% — Sec. 139(8A)</td></tr>
+            <tr><td>Revised Return</td><td>31 December 2026</td><td>If original filed before due date; corrects errors</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Penalties & Interest — Key Provisions</div>
+        <table>
+          <thead><tr><th>Default</th><th>Section</th><th>Quantum</th></tr></thead>
+          <tbody>
+            <tr><td>Late filing fee</td><td>Sec. 234F</td><td>₹5,000 (income > ₹5L); ₹1,000 (income ≤ ₹5L). Nil if no taxable income.</td></tr>
+            <tr><td>Interest on late payment of advance tax</td><td>Sec. 234B</td><td>1% per month from April 1 till date of payment</td></tr>
+            <tr><td>Interest on deferred advance tax</td><td>Sec. 234C</td><td>1% per month on shortfall for each quarter's instalment</td></tr>
+            <tr><td>Interest on self-assessment tax</td><td>Sec. 234A</td><td>1% per month from due date of filing to actual filing</td></tr>
+            <tr><td>Concealment of income</td><td>Sec. 270A</td><td>50% of tax on under-reported income; 200% if misreported</td></tr>
+            <tr><td>Failure to maintain books</td><td>Sec. 271A</td><td>₹25,000</td></tr>
+            <tr><td>Failure to get accounts audited</td><td>Sec. 271B</td><td>0.5% of turnover / gross receipts — max ₹1,50,000</td></tr>
+            <tr><td>Non-disclosure of foreign assets</td><td>Black Money Act</td><td>₹10L per asset + prosecution</td></tr>
+            <tr><td>Prosecution for wilful non-filing</td><td>Sec. 276CC</td><td>Imprisonment 3 months – 7 years + fine (if tax > ₹25L)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Key Finance Act 2025 Amendments — Effective AY 2026-27</div>
+        <div class="provision">
+          <div class="provision-ref">New Regime Slabs Revised — Sec. 115BAC</div>
+          <div class="provision-text">New regime now has zero tax slab up to ₹4L (earlier ₹3L). New slab of 25% for ₹20–24L. Rebate u/s 87A raised to ₹60,000 — effectively nil tax up to ₹12L income for residents. Higher standard deduction of ₹75,000 (from ₹50,000) in new regime.</div>
+        </div>
+        <div class="provision">
+          <div class="provision-ref">TDS Rate Rationalisation — Multiple Sections</div>
+          <div class="provision-text">Finance Act 2025 has rationalised TDS rates across several sections. Key changes: Section 194D (insurance commission) reduced; Section 194DA revised; Section 194-IB revised. Always cross-check Form 16A TDS rates against applicable rates before filing.</div>
+        </div>
+        <div class="provision">
+          <div class="provision-ref">Capital Gains — Indexation for Property (Clarification)</div>
+          <div class="provision-text">For immovable property acquired before 23 July 2024: taxpayer can opt for either (a) 12.5% LTCG without indexation OR (b) 20% LTCG with indexation — whichever is more beneficial. This option is available only for property transactions. Gold/debt — no indexation.</div>
+        </div>
+        <div class="provision">
+          <div class="provision-ref">ITR-U — Extended to 4 Years (Sec. 139(8A))</div>
+          <div class="provision-text">Updated Return window extended from 2 to 4 years from end of relevant AY. Additional tax: 25% if filed within 2 years; 50% if filed after 2 years but within 4 years. Cannot file ITR-U if notice already issued u/s 148/148A.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S6: WORKING FORMATS -->
+    <div class="section" id="s6">
+      <div class="section-header" style="display:flex;align-items:flex-start;gap:16px;margin-bottom:28px;padding-bottom:18px;border-bottom:2px solid var(--cream-dark);">
+        <div style="width:48px;height:48px;background:var(--forest);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">📊</div>
+        <div><h2 style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--forest);font-weight:700;margin-bottom:4px;">Working Formats & MIS</h2><p style="font-size:13px;color:var(--text-light);">Excel working structure, regime comparison, and compliance tracker</p></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Standard ITR Working — Excel Tab Structure</div>
+        <table>
+          <thead><tr><th>Tab Name</th><th>Content</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td>01_Client_Info</td><td>PAN, Aadhaar, DOB, Address, Bank A/C (IFSC, No.), Aadhaar-PAN link status, previous year ITR details</td><td>Master reference; avoid re-entering each year</td></tr>
+            <tr><td>02_26AS_AIS</td><td>Paste 26AS TDS schedule + AIS summary; highlight each entry as Matched / Explained / To be investigated</td><td>Reconciliation trail</td></tr>
+            <tr><td>03_Salary_Income</td><td>Gross salary, allowances, Form 16 Part B data, perquisites, deductions u/s 16</td><td>Income under salary head</td></tr>
+            <tr><td>04_HP_Income</td><td>Property-wise: GAV, municipal tax, 30% standard deduction, interest on loan, net income/loss</td><td>House property income computation</td></tr>
+            <tr><td>05_CG_Working</td><td>Asset-wise: Purchase date, sale date, cost, sale value, indexation (if applicable), gain, applicable rate</td><td>Capital gains schedule</td></tr>
+            <tr><td>06_Other_Sources</td><td>FD interest, saving interest, dividends, gifts, NSC interest, family pension</td><td>Income from other sources</td></tr>
+            <tr><td>07_Deductions</td><td>80C breakup, 80D details, 80G donations with PAN of donee, 80TTA/TTB, others</td><td>Old regime deduction schedule</td></tr>
+            <tr><td>08_Regime_Comparison</td><td>Side-by-side: Total income → Tax (old) vs Tax (new) → Recommendation</td><td>Regime optimisation decision</td></tr>
+            <tr><td>09_Tax_Computation</td><td>Taxable income → Slab tax → Surcharge → Cess → Rebate 87A → Net tax → TDS/Advance tax → Payable/Refund</td><td>Final tax computation and challan amount</td></tr>
+            <tr><td>10_Challan_Details</td><td>BSR Code, Date, Serial No., Amount for all advance tax and self-assessment challans</td><td>Entry into ITR portal</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Regime Comparison Working — Key Format</div>
+        <div class="qr-formula">
+REGIME COMPARISON — AY 2026-27
+Client: [Name]     PAN: [PAN]
+
+                          OLD REGIME      NEW REGIME
+Gross Salary               X               X
+Less: Standard Deduction  (75,000)        (75,000)
+Less: HRA Exemption       (A)             Not available
+Net Salary                 Y               Z
+
+House Property Income      P               P (same)
+Capital Gains              Q               Q (same)
+Other Sources              R               R (same)
+
+Gross Total Income          S               T
+
+Less: 80C                 (1,50,000)       —
+Less: 80D                 (XX,000)         —
+Less: Other deductions    (XX,000)         —
+
+Total Taxable Income        U               V
+
+Tax as per slabs            W               X
+Add: Surcharge              WS              XS
+Add: Cess @ 4%              WC              XC
+Less: Rebate u/s 87A       (if ≤12L→60K)  (if ≤12L→60K)
+
+NET TAX PAYABLE             W1              X1
+
+RECOMMENDATION: [OLD / NEW — whichever is lower]
+SAVING:          ₹[W1 - X1] or ₹[X1 - W1]
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">ITR Compliance Tracker — Firm Level</div>
+        <p style="font-size:13px;color:var(--text-mid);margin-bottom:10px;">File: <span class="mono">MAARS_ITR_Tracker_AY2627.xlsx</span></p>
+        <table>
+          <thead><tr><th>Column</th><th>Detail</th></tr></thead>
+          <tbody>
+            <tr><td>Client Name</td><td>Full legal name as per PAN</td></tr>
+            <tr><td>PAN</td><td>10-digit PAN</td></tr>
+            <tr><td>Category</td><td>Individual / HUF / Firm / Company / Trust</td></tr>
+            <tr><td>ITR Form</td><td>1 / 2 / 3 / 4 / 5 / 6 / 7</td></tr>
+            <tr><td>Audit Required</td><td>Yes / No</td></tr>
+            <tr><td>Due Date</td><td>31-Jul / 31-Oct / 30-Nov</td></tr>
+            <tr><td>Data Received Date</td><td>Actual date</td></tr>
+            <tr><td>Working Prepared</td><td>Yes / No</td></tr>
+            <tr><td>Regime Selected</td><td>Old / New</td></tr>
+            <tr><td>Tax Payable / Refund</td><td>Amount</td></tr>
+            <tr><td>Self-Assessment Tax Paid Date</td><td>If applicable</td></tr>
+            <tr><td>Filed Date</td><td>Actual date</td></tr>
+            <tr><td>Acknowledgement No.</td><td>15-digit ITR-V number</td></tr>
+            <tr><td>Verified</td><td>EVC / DSC / ITR-V posted</td></tr>
+            <tr><td>Assigned Staff</td><td>Name</td></tr>
+            <tr><td>Status</td><td>Pending / In Progress / Filed / Verified</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- S7: ERROR HANDLING -->
+    <div class="section" id="s7">
+      <div class="section-header" style="display:flex;align-items:flex-start;gap:16px;margin-bottom:28px;padding-bottom:18px;border-bottom:2px solid var(--cream-dark);">
+        <div style="width:48px;height:48px;background:var(--forest);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">⚠️</div>
+        <div><h2 style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--forest);font-weight:700;margin-bottom:4px;">Error Handling & Risk Areas</h2><p style="font-size:13px;color:var(--text-light);">Common mistakes, scrutiny triggers, and notice avoidance</p></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Top Mistakes by Beginners — With Corrections</div>
+        <table>
+          <thead><tr><th>#</th><th>Mistake</th><th>Consequence</th><th>Correction</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Not downloading AIS — relying only on Form 16</td><td>Missing income entries → 143(1) intimation demand</td><td>Always download and reconcile AIS before filing</td></tr>
+            <tr><td>2</td><td>Claiming 87A rebate on STCG u/s 111A in new regime</td><td>Rebate on special rate incomes is denied — demand raised</td><td>87A rebate not allowed on 111A/112A income under new regime — compute carefully</td></tr>
+            <tr><td>3</td><td>Filing ITR-1 when ITR-2 required (e.g., capital gains present)</td><td>Defective return notice u/s 139(9); must refile</td><td>Always determine correct ITR form first — non-negotiable step</td></tr>
+            <tr><td>4</td><td>Not reporting interest income from FDs</td><td>AIS shows bank-reported interest; 143(1) mismatch</td><td>Include ALL interest — even if TDS deducted at source</td></tr>
+            <tr><td>5</td><td>Claiming deduction under both 80TTA and 80TTB for senior citizen</td><td>Excess deduction; demand notice</td><td>Senior citizens (≥60) must use 80TTB only — 80TTA not available</td></tr>
+            <tr><td>6</td><td>Not mentioning carry-forward losses from previous year</td><td>Loss lapses; cannot be claimed in future</td><td>Check previous ITR for Schedule CFL; enter in current ITR</td></tr>
+            <tr><td>7</td><td>Wrong bank account pre-validated for refund</td><td>Refund fails; reprocessing takes months</td><td>Verify IFSC and account number against actual bank statement; bank must be pre-validated on portal</td></tr>
+            <tr><td>8</td><td>Not computing advance tax for business clients</td><td>234B / 234C interest — avoidable cost to client</td><td>Compute estimated income mid-year; advise advance tax by due dates</td></tr>
+            <tr><td>9</td><td>Including partner's share of firm profit in business income</td><td>Excess income reported; extra tax paid</td><td>Partner's share u/s 10(2A) is exempt — report in Schedule EI (exempt income)</td></tr>
+            <tr><td>10</td><td>Indexation applied on assets where not applicable post-FY25</td><td>Incorrect gain; demand or excess refund</td><td>Indexation removed for gold, debt MF, unlisted shares w.e.f. July 2024 — apply correct regime</td></tr>
+            <tr><td>11</td><td>Not reporting dividend income (assuming exempt)</td><td>Dividends are taxable since AY 2021-22 — non-reporting = notice</td><td>Include all dividend income in Schedule OS; TDS u/s 194 to be claimed</td></tr>
+            <tr><td>12</td><td>Filing without verifying — ITR remains invalid for 30 days</td><td>Unverified return = not filed; late filing fee applies</td><td>Always verify immediately after filing — Aadhaar OTP is fastest</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">High Scrutiny Risk Triggers</div>
+        <div class="two-col">
+          <div>
+            <div class="alert alert-red"><div class="alert-icon">🔴</div><div><strong>Large cash deposits in bank not matching income declared</strong> — AIS picks up SFT-001/002 from banks. Classic scrutiny trigger.</div></div>
+            <div class="alert alert-red"><div class="alert-icon">🔴</div><div><strong>Property purchase value in ITR less than stamp duty value</strong> — registrar reports to AIS; Sec. 50C applies.</div></div>
+            <div class="alert alert-red"><div class="alert-icon">🔴</div><div><strong>GST turnover vs ITR turnover mismatch</strong> — GSTN feeds data to AIS; > 5% variance = auto flag.</div></div>
+          </div>
+          <div>
+            <div class="alert alert-amber"><div class="alert-icon">🟡</div><div><strong>High deductions vs income ratio</strong> — 80C at max with very low salary = suspicious pattern.</div></div>
+            <div class="alert alert-amber"><div class="alert-icon">🟡</div><div><strong>Business loss for 3+ consecutive years</strong> — may trigger 143(3) scrutiny.</div></div>
+            <div class="alert alert-amber"><div class="alert-icon">🟡</div><div><strong>Large gifts received from non-relatives</strong> — Sec. 56(2)(x) applies; must be declared and taxed.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S8: REVIEW & QC -->
+    <div class="section" id="s8">
+      <div class="section-header" style="display:flex;align-items:flex-start;gap:16px;margin-bottom:28px;padding-bottom:18px;border-bottom:2px solid var(--cream-dark);">
+        <div style="width:48px;height:48px;background:var(--forest);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">🔍</div>
+        <div><h2 style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--forest);font-weight:700;margin-bottom:4px;">Review & Quality Control</h2><p style="font-size:13px;color:var(--text-light);">Pre-filing checklist, maker-checker system, and senior review points</p></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Pre-Filing Mandatory Checklist — All ITRs</div>
+        <ul class="checklist">
+          <li>Correct ITR form selected based on income sources — verified by senior</li>
+          <li>AIS downloaded and all entries reconciled — unexplained entries resolved</li>
+          <li>Form 26AS TDS matches Form 16 / 16A — discrepancy (if any) documented</li>
+          <li>Aadhaar-PAN link verified as active on portal</li>
+          <li>Tax regime selected and confirmed by client in writing</li>
+          <li>All income heads included — Salary, HP, CG, Business, Other Sources</li>
+          <li>All deductions verified with supporting documents (old regime only)</li>
+          <li>Capital gains computed correctly with updated rates (post-July 2024)</li>
+          <li>Carry-forward losses from Schedule CFL of previous ITR entered</li>
+          <li>Self-assessment tax paid (if any) — BSR code and serial number entered</li>
+          <li>Advance tax challans entered correctly</li>
+          <li>Refund bank account is pre-validated on portal</li>
+          <li>All schedules filled — no blank mandatory fields</li>
+          <li>Tax computation verified by senior — agrees with working</li>
+          <li>JSON / online draft reviewed and agreed with client (for complex returns)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Maker–Checker Matrix — ITR Department</div>
+        <table>
+          <thead><tr><th>Activity</th><th>Maker</th><th>Checker</th><th>Final Authority</th></tr></thead>
+          <tbody>
+            <tr><td>Data collection and AIS reconciliation</td><td>Article</td><td>Executive</td><td>—</td></tr>
+            <tr><td>ITR working preparation (ITR-1/2)</td><td>Article / Executive</td><td>Senior</td><td>—</td></tr>
+            <tr><td>Regime comparison and recommendation</td><td>Executive</td><td>Senior</td><td>Partner advises if > ₹10L tax</td></tr>
+            <tr><td>Capital gains computation</td><td>Executive</td><td>Senior — mandatory review</td><td>—</td></tr>
+            <tr><td>ITR-3 / 5 / 6 preparation</td><td>Senior</td><td>Partner</td><td>Partner</td></tr>
+            <tr><td>Self-assessment tax challan creation</td><td>Executive</td><td>Senior</td><td>Partner approval if > ₹50,000</td></tr>
+            <tr><td>Filing on portal and verification</td><td>Executive (under supervision)</td><td>Senior confirms acknowledgement</td><td>—</td></tr>
+            <tr><td>Notice reply drafting</td><td>Senior</td><td>Partner</td><td>Partner signs off</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- S9: ADVANCED -->
+    <div class="section" id="s9">
+      <div class="section-header" style="display:flex;align-items:flex-start;gap:16px;margin-bottom:28px;padding-bottom:18px;border-bottom:2px solid var(--cream-dark);">
+        <div style="width:48px;height:48px;background:var(--forest);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">📈</div>
+        <div><h2 style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--forest);font-weight:700;margin-bottom:4px;">Advanced Level Knowledge</h2><p style="font-size:13px;color:var(--text-light);">Complex scenarios, notice handling, and optimisation strategies</p></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Complex Scenarios — Senior Level Handling</div>
+        <table>
+          <thead><tr><th>Scenario</th><th>Provision</th><th>Approach</th></tr></thead>
+          <tbody>
+            <tr><td>ESOP taxation</td><td>Sec. 17(2)(vi); TDS by employer</td><td>Perquisite at allotment; STCG/LTCG at sale. Check Form 12BAA for employer's perquisite valuation. Two-stage taxation — explain clearly to client.</td></tr>
+            <tr><td>NRI taxation</td><td>Sec. 5, 6, DTAA provisions</td><td>Determine residential status first (182/60/120 day rules). DTAA relief available — obtain TRC from foreign country. File ITR-2. Claim foreign tax credit in Schedule TR.</td></tr>
+            <tr><td>Set-off and carry-forward of losses</td><td>Sec. 70-80</td><td>STCL can be set off against STCG/LTCG. LTCL only against LTCG. Business loss can set off all heads except salary. Carry-forward requires timely original filing — critical reminder to clients.</td></tr>
+            <tr><td>Clubbing of income</td><td>Sec. 60-65</td><td>Income on assets transferred to spouse (without adequate consideration) clubs back. Minor child's income (except disability) clubs with higher earning parent. Check carefully for HUF / family situations.</td></tr>
+            <tr><td>Sec. 54 / 54F exemption</td><td>Sec. 54, 54F, 54EC</td><td>54: LTCG on residential property — reinvest in new residential property within 2 years / construct within 3 years. 54F: Any LTCG (non-residential) → invest in residential property. 54EC: Invest in notified bonds (NHAI/REC) within 6 months — max ₹50L.</td></tr>
+            <tr><td>Sec. 44ADA for professionals</td><td>Sec. 44ADA</td><td>Applicable for specified professionals (CA, doctor, engineer, lawyer, architect, etc.) with gross receipts ≤ ₹75L. Deemed profit 50% — no books required. If opting out — books + audit required. Must maintain if opted out once till opt-in again.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Notice Handling — Overview</div>
+        <table>
+          <thead><tr><th>Notice</th><th>Section</th><th>Trigger</th><th>Response</th></tr></thead>
+          <tbody>
+            <tr><td>Intimation (demand / refund)</td><td>143(1)</td><td>Automated processing — arithmetic errors or AIS mismatch</td><td>Agree and pay / disagree and file rectification u/s 154</td></tr>
+            <tr><td>Scrutiny Notice</td><td>143(2)</td><td>CASS selection or specific intelligence; must be within 3 months of filing</td><td>Respond to questionnaire with detailed reply + documents within time</td></tr>
+            <tr><td>Best Judgment Assessment</td><td>144</td><td>Non-cooperation, non-filing, non-compliance with notices</td><td>Appear and cooperate; file objections; appeal if adverse order</td></tr>
+            <tr><td>Reassessment Notice</td><td>148 / 148A</td><td>Escaped income — now mandatory show-cause before issuing 148</td><td>Reply to 148A(b) within 7 days; object if no escaped income; if order passed — reply to 148 and provide all details</td></tr>
+            <tr><td>Penalty Notice</td><td>270A</td><td>Under-reporting or mis-reporting of income in assessment</td><td>Reply with immunity application u/s 270AA if voluntary disclosure; otherwise contest</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- S10: OFFICE SOP -->
+    <div class="section" id="s10">
+      <div class="section-header" style="display:flex;align-items:flex-start;gap:16px;margin-bottom:28px;padding-bottom:18px;border-bottom:2px solid var(--cream-dark);">
+        <div style="width:48px;height:48px;background:var(--forest);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">🧑‍💼</div>
+        <div><h2 style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--forest);font-weight:700;margin-bottom:4px;">Practical Office SOP</h2><p style="font-size:13px;color:var(--text-light);">Seasonal calendar, client communication, file management</p></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">ITR Season Calendar — FY 2025-26 / AY 2026-27</div>
+        <table>
+          <thead><tr><th>Month</th><th>Activity</th><th>Responsible</th></tr></thead>
+          <tbody>
+            <tr><td>April 2026</td><td>Send data collection letters to all clients; update client master list; verify Aadhaar-PAN links; collect investment proof reminders</td><td>All staff</td></tr>
+            <tr><td>May 2026</td><td>Employers issue Form 16 by May 31; begin salaried ITR preparation as Form 16s arrive; start regime comparison for all individuals</td><td>Article / Executive</td></tr>
+            <tr><td>June 2026</td><td>Advance tax 1st instalment (15 June) — send reminders; bulk salaried ITR filing; 26AS and AIS verification</td><td>Executive + Senior</td></tr>
+            <tr><td>July 2026</td><td>Peak filing month — all non-audit returns by 31 July; daily tracker review; no leave for staff during 20–31 July</td><td>All staff — full team</td></tr>
+            <tr><td>Aug–Sep 2026</td><td>Tax audit engagements begin; advance tax 2nd instalment (15 Sep); follow-up on 143(1) intimations from earlier filings</td><td>Senior + Partner</td></tr>
+            <tr><td>October 2026</td><td>Audit returns filing (31 Oct deadline); company ITR-6; LLP/Firm ITR-5</td><td>Senior + Partner</td></tr>
+            <tr><td>November 2026</td><td>Transfer pricing assessee returns (30 Nov); trust ITR-7; belated / revised returns</td><td>Partner</td></tr>
+            <tr><td>December 2026</td><td>Advance tax 3rd instalment (15 Dec); belated return deadline (31 Dec); respond to 143(1) notices from AY 2026-27</td><td>All</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">File Naming and Folder Structure</div>
+        <div class="provision">
+          <div class="provision-ref">Folder Hierarchy</div>
+          <div class="provision-text mono">
+            Clients/<br>
+            └── [CLIENT_NAME]/<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;└── Income_Tax/<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── AY_2026-27/<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── [PAN]_ITR2_AY2627_Working.xlsx<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── [PAN]_AIS_AY2627.pdf<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── [PAN]_26AS_AY2627.pdf<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── [PAN]_Form16_AY2627.pdf<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── [PAN]_SAT_Challan_AY2627.pdf<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└── [PAN]_ITR_Ack_AY2627.pdf<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── Notices/<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── [PAN]_143(1)_AY2627_Notice.pdf
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S11: TOOLS -->
+    <div class="section" id="s11">
+      <div class="section-header" style="display:flex;align-items:flex-start;gap:16px;margin-bottom:28px;padding-bottom:18px;border-bottom:2px solid var(--cream-dark);">
+        <div style="width:48px;height:48px;background:var(--forest);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">🧭</div>
+        <div><h2 style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--forest);font-weight:700;margin-bottom:4px;">Tools & Software</h2><p style="font-size:13px;color:var(--text-light);">Income Tax portal, computation tools, and automation tips</p></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Income Tax Portal — Key Navigation (incometax.gov.in)</div>
+        <table>
+          <thead><tr><th>Task</th><th>Portal Path</th><th>Key Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Download AIS</td><td>e-File → Income Tax Returns → View AIS</td><td>Download as Excel; review Part B carefully</td></tr>
+            <tr><td>Download 26AS</td><td>e-File → Income Tax Returns → View Form 26AS → Redirect to TRACES</td><td>Download Part A (TDS) + Part B (Advance Tax)</td></tr>
+            <tr><td>File ITR (Online)</td><td>e-File → Income Tax Returns → File Income Tax Return</td><td>Select AY → Select ITR form → Start New Filing or use pre-filled JSON</td></tr>
+            <tr><td>File ITR (Offline)</td><td>Download offline utility from portal → Prepare → Upload JSON</td><td>Preferred for complex returns (ITR-3/5/6)</td></tr>
+            <tr><td>Pay Self-Assessment Tax</td><td>e-Pay Tax → New Payment → Income Tax → Self-Assessment Tax (300)</td><td>Save BSR code + challan serial no. immediately</td></tr>
+            <tr><td>Verify Return</td><td>e-File → Income Tax Returns → e-Verify Return</td><td>Aadhaar OTP fastest; EVC via bank for no-Aadhaar cases</td></tr>
+            <tr><td>Check Refund Status</td><td>e-File → Income Tax Returns → View Filed Returns</td><td>CPC processes; NSDL link for detailed tracking</td></tr>
+            <tr><td>Respond to Notices</td><td>Pending Actions → Compliance Portal → Respond to Outstanding Demand</td><td>Always respond within time — non-response = deemed acceptance</td></tr>
+            <tr><td>Pre-validate Bank Account</td><td>Profile → My Bank Account → Add Bank Account → Validate</td><td>Must be done before claiming refund — else refund fails</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Capital Gains — Broker Statement Reading Tips</div>
+        <ul class="std">
+          <li><strong>Zerodha / Groww / Upstox:</strong> Download P&L statement (Capital Gains report) from platform — gives scrip-wise STCG / LTCG pre-computed. Verify against AIS SFT-17 entries.</li>
+          <li><strong>Mutual Fund CAS (Karvy / MFCentral):</strong> Download Consolidated Account Statement — gives NAV-based gains. Match with AIS SFT-18 (mutual fund transactions).</li>
+          <li><strong>Property transactions:</strong> Obtain registered sale deed, cost of acquisition documents, improvement invoices, and stamp duty paid receipts. Indexation: Use CII table (CBDT notified each year).</li>
+          <li><strong>Bonus shares and rights:</strong> Cost of acquisition for bonus shares = NIL (LTCG calculated from allotment date). Rights shares = rights price paid.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- S12: CASE STUDIES -->
+    <div class="section" id="s12">
+      <div class="section-header" style="display:flex;align-items:flex-start;gap:16px;margin-bottom:28px;padding-bottom:18px;border-bottom:2px solid var(--cream-dark);">
+        <div style="width:48px;height:48px;background:var(--forest);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">📚</div>
+        <div><h2 style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--forest);font-weight:700;margin-bottom:4px;">Case Studies</h2><p style="font-size:13px;color:var(--text-light);">Real-life scenarios — Problem → Approach → Solution → Takeaway</p></div>
+      </div>
+
+      <div class="case-study">
+        <div class="case-study-header"><div class="case-num">1</div><div><strong>Wrong Regime Filed — Client Wants Correction</strong><br><small style="opacity:0.7;">Salaried IT Professional, Surat | Income ₹18L | AY 2025-26</small></div></div>
+        <div class="case-study-body">
+          <div class="case-section"><div class="case-section-label problem">🔴 PROBLEM</div><p>A salaried IT professional's ITR-1 was filed under new regime (default) for AY 2025-26. Post-filing, client mentioned he had invested ₹1.5L in PPF, ₹50K in health insurance, and had HRA exemption of ₹1.8L. Under old regime, his total tax saving would have been ₹68,000. He approached the firm in September 2025 (2 months after due date) demanding a refund.</p></div>
+          <div class="case-section"><div class="case-section-label approach">🔵 APPROACH</div><p>Senior reviewed the situation. For salaried individuals without business income — regime can be changed at the time of filing ITR. Since original ITR was filed before due date (31 July), a revised return could be filed up to 31 December 2025 with regime change. Prepared regime comparison working — confirmed old regime was better by ₹68,000 in tax. Prepared revised ITR-1 with old regime and all deduction claims with proofs.</p></div>
+          <div class="case-section"><div class="case-section-label solution">🟢 SOLUTION</div><p>Filed revised return u/s 139(5) with old regime selected — well within December 31 deadline. Deductions of 80C (₹1.5L), 80D (₹50K), and HRA exemption correctly included. Tax refund of ₹68,000 + applicable interest u/s 244A was processed. Client received refund within 45 days of revised filing. Firm instituted mandatory regime comparison step for all salaried clients before original filing.</p></div>
+          <div class="case-section"><div class="case-section-label takeaway">⭐ KEY TAKEAWAY</div><p>Always perform regime comparison before filing — never rely on portal's default. Get client confirmation in writing. For salaried individuals, regime change is possible via revised return — but proactive computation avoids errors and client dissatisfaction. Revised return option closes December 31 — advise clients of this window immediately if issue found post-filing.</p></div>
+        </div>
+      </div>
+
+      <div class="case-study">
+        <div class="case-study-header"><div class="case-num">2</div><div><strong>143(1) Demand — AIS Mismatch on FD Interest</strong><br><small style="opacity:0.7;">Retired Individual, Surat | FD Interest Income | AY 2025-26</small></div></div>
+        <div class="case-study-body">
+          <div class="case-section"><div class="case-section-label problem">🔴 PROBLEM</div><p>A retired client received an intimation u/s 143(1) with a demand of ₹42,000. CPC had added ₹1.5L of FD interest to his income that was not reported in his ITR. The client insisted he had provided all bank statements and denied any additional FD interest. The intimation was received 8 months after filing.</p></div>
+          <div class="case-section"><div class="case-section-label approach">🔵 APPROACH</div><p>Downloaded client's AIS — it showed ₹1.5L interest reported by SBI under SFT-016 (interest on deposits). Cross-referenced with client — he had a joint FD with his son where he was the second holder. The bank had reported 100% of interest against the client's PAN as primary holder. Researched clubbing provisions — FD in joint name, son was primary investor. Interest should be taxed in son's hands. Obtained bank certificate confirming son was primary depositor.</p></div>
+          <div class="case-section"><div class="case-section-label solution">🟢 SOLUTION</div><p>Filed rectification u/s 154 on the portal — the AIS feedback option was used to mark the income as "Income of other person" with explanation. Also filed a written response to the 143(1) intimation via the portal's online response mechanism, attaching the bank certificate and explaining the joint FD position. Demand was revised to Nil within 60 days. Simultaneously, revised son's ITR to include the ₹1.5L interest that was correctly his. Senior also instituted a process of downloading AIS before data collection from clients — not after.</p></div>
+          <div class="case-section"><div class="case-section-label takeaway">⭐ KEY TAKEAWAY</div><p>Joint accounts and joint FDs create AIS reporting complications. Always ask clients about joint accounts at the data collection stage. Download AIS first — let it drive the conversation with the client. Respond to 143(1) notices within time (30 days typically); non-response leads to demand becoming final. The AIS feedback mechanism is a powerful tool — use it to flag incorrect data before filing.</p></div>
+        </div>
+      </div>
+
+      <div class="case-study">
+        <div class="case-study-header"><div class="case-num">3</div><div><strong>Capital Gains Miscalculation — Property with Pre-2024 Indexation</strong><br><small style="opacity:0.7;">Businessman, Surat | Sold residential property | AY 2025-26</small></div></div>
+        <div class="case-study-body">
+          <div class="case-section"><div class="case-section-label problem">🔴 PROBLEM</div><p>A client sold a residential property in September 2024 for ₹85L that was purchased in FY 2010-11 for ₹22L. Article staff computed LTCG as: ₹85L − ₹22L = ₹63L taxable at 12.5% = ₹7.875L tax. However, they had missed the Finance Act 2024 grandfathering clause for properties purchased before July 23, 2024 — and also missed the indexation option. The partner caught this in review.</p></div>
+          <div class="case-section"><div class="case-section-label approach">🔵 APPROACH</div><p>Partner reviewed the Finance Act 2024 capital gains amendment carefully. For properties acquired before July 23, 2024, taxpayer has an option: (a) 12.5% LTCG without indexation, or (b) 20% LTCG with indexation. Computed both options. CII for 2010-11 = 167; CII for 2024-25 = 363. Indexed cost = 22L × (363/167) = ₹47.82L. Option A: (85L − 22L) × 12.5% = ₹7.875L. Option B: (85L − 47.82L) × 20% = ₹7.43L. Option B (with indexation at 20%) was marginally better.</p></div>
+          <div class="case-section"><div class="case-section-label solution">🟢 SOLUTION</div><p>ITR-2 filed with Option B (20% with indexation) — saving ₹44,500 in tax versus Option A without indexation. Also examined Sec. 54 exemption — client had purchased a new flat in March 2024 (within 2 years of sale). ₹45L of the new purchase qualified for Sec. 54 exemption. Final LTCG after 54 exemption: (₹85L − ₹47.82L − ₹45L) = NIL. Tax = Nil. Entire ₹7.43L tax was saved through correct computation and lawful exemption. Client was extremely satisfied. Firm instituted a capital gains review protocol — all CG working must be reviewed by senior before ITR filing.</p></div>
+          <div class="case-section"><div class="case-section-label takeaway">⭐ KEY TAKEAWAY</div><p>Capital gains is the highest-risk area for computational errors. Always compute all applicable options before choosing. For property — always explore Sec. 54/54EC exemptions. Finance Act 2024 grandfathering clause for pre-July 2024 property purchases (indexation option) is a valuable provision — never miss it. Senior review of all capital gains computation is mandatory — not optional.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S13: QUICK REFERENCE -->
+    <div class="section" id="s13">
+      <div class="section-header" style="display:flex;align-items:flex-start;gap:16px;margin-bottom:28px;padding-bottom:18px;border-bottom:2px solid var(--cream-dark);">
+        <div style="width:48px;height:48px;background:var(--forest);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">📝</div>
+        <div><h2 style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--forest);font-weight:700;margin-bottom:4px;">Quick Reference</h2><p style="font-size:13px;color:var(--text-light);">Key formulas, due dates, penalty table, and one-page checklist</p></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Key Computation Formulas</div>
+        <div class="qr-formula">
+INDEXED COST = Original Cost × (CII of Year of Sale / CII of Year of Acquisition)
+
+LTCG (PROPERTY, pre-July 2024):
+  Option A: Sale Price − Cost (no index) → Tax @ 12.5%
+  Option B: Sale Price − Indexed Cost → Tax @ 20%
+  Choose: LOWER of (A) and (B)
+
+LTCG (LISTED EQUITY, > 12 months):
+  LTCG = Sale − Cost − STT-paid purchases
+  Exempt: First ₹1,25,000 of LTCG per year
+  Tax: 12.5% on balance
+
+STCG (LISTED EQUITY, ≤ 12 months): 20% flat (post July 23, 2024)
+
+INTEREST u/s 234A = Tax Payable × 1% × Months delayed from due date
+INTEREST u/s 234B = Tax Payable × 1% × Months from April to payment
+INTEREST u/s 234C = Instalment shortfall × 1% × 3 months
+
+HRA EXEMPTION (Sec.10(13A)) = Least of:
+  (a) Actual HRA received
+  (b) Rent paid − 10% of Basic Salary
+  (c) 50% of Basic (metro) / 40% of Basic (non-metro)
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">CII Table — Recent Years</div>
+        <div class="two-col">
+          <table>
+            <thead><tr><th>Financial Year</th><th>CII</th></tr></thead>
+            <tbody>
+              <tr><td>2001-02 (Base)</td><td>100</td></tr>
+              <tr><td>2005-06</td><td>117</td></tr>
+              <tr><td>2010-11</td><td>167</td></tr>
+              <tr><td>2015-16</td><td>254</td></tr>
+              <tr><td>2020-21</td><td>301</td></tr>
+            </tbody>
+          </table>
+          <table>
+            <thead><tr><th>Financial Year</th><th>CII</th></tr></thead>
+            <tbody>
+              <tr><td>2021-22</td><td>317</td></tr>
+              <tr><td>2022-23</td><td>331</td></tr>
+              <tr><td>2023-24</td><td>348</td></tr>
+              <tr><td>2024-25</td><td>363</td></tr>
+              <tr><td>2025-26</td><td>To be notified by CBDT</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">One-Page Pre-Filing Checklist</div>
+        <div class="two-col">
+          <div>
+            <strong style="font-size:11px;color:var(--forest);text-transform:uppercase;letter-spacing:0.5px;">Data & Verification</strong>
+            <ul class="checklist">
+              <li>AIS downloaded and reconciled</li>
+              <li>Form 26AS TDS matched</li>
+              <li>Aadhaar-PAN link active</li>
+              <li>All investment proofs collected</li>
+              <li>Previous year ITR reviewed for losses</li>
+            </ul>
+          </div>
+          <div>
+            <strong style="font-size:11px;color:var(--forest);text-transform:uppercase;letter-spacing:0.5px;">Computation & Filing</strong>
+            <ul class="checklist">
+              <li>Correct ITR form selected</li>
+              <li>Regime comparison done; client confirmed</li>
+              <li>All income heads included</li>
+              <li>SAT paid; BSR code entered</li>
+              <li>Return verified immediately after filing</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert alert-green"><div class="alert-icon">📞</div><div><strong>Escalation Protocol:</strong> Capital gains, NRI taxation, notice replies, and any tax > ₹5L must be reviewed by CA Akash Agarwal before filing. Contact: <strong>8799999935</strong>. When in doubt — always escalate. A 5-minute consultation prevents a 5-month notice response.</div></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function showSection(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>
